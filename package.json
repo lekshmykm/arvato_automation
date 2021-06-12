@@ -4,8 +4,9 @@
   "description": "Automation Framework for end2end UI Testing",
   "main": "index.js",
   "scripts": {
-    "clean:reports": "rm -rf cypress/cucumber-json && mkdir cypress/cucumber-reports",
-    "cy:run": "cypress run --browser chrome"
+    "clean:reports": "rm -rf cypress/cucumber-json && rm -rf cypress/cucumber-reports",
+    "cy:run": "cypress run --browser chrome",
+    "lint": "npx eslint cypress/"
   },
   "author": "Lekshmy K M",
   "repository": {
@@ -14,14 +15,10 @@
   },
   "license": "ISC",
   "devDependencies": {
-    "cypress": "^7.5.0",
     "cucumber-html-reporter": "^5.4.0",
+    "cypress": "^7.5.0",
     "cypress-cucumber-preprocessor": "^4.1.2",
-    "eslint": "^7.28.0",
-    "eslint-config-standard": "^16.0.3",
-    "eslint-plugin-import": "^2.23.4",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^5.1.0",
+    "eslint-plugin-cypress": "^2.11.3",
     "mocha": "^9.0.0"
   },
   "cypress-cucumber-preprocessor": {

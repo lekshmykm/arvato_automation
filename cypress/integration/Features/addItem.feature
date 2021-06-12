@@ -3,8 +3,7 @@ Feature: addItem
 Scenario Outline: Add Item from amazon.de and verify
 
     Given I navigate to amazon page 
-    When I accept cookies
-    Then I search for "<Item>"
+    When I search for "<Item>"
     And I filter to ascending order
     When I add the lowest priced snicker to the cart
     Then I search for "<Item1>"
