@@ -1,21 +1,32 @@
 /// <reference types="cypress" />
-// ***********************************************************
-// This example plugins/index.js can be used to load plugins
-//
-// You can change the location of this file or turn off loading
-// the plugins file with the 'pluginsFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/plugins-guide
-// ***********************************************************
-
 // This function is called when a project is opened or re-opened (e.g. due to
 // the project's config changing)
 
-
- const cucumber = require('cypress-cucumber-preprocessor').default
+const cucumber = require('cypress-cucumber-preprocessor').default
 
 module.exports = (on, config) => {
-  on('file:preprocessor', cucumber()),
-  require('cypress-mochawesome-reporter/plugin')(on);
+  on('file:preprocessor', cucumber());
+  on('after:run', (results) => {
+    const reporter = require('cucumber-html-reporter');
+    const options = {
+      theme: 'hierarchy',
+      jsonDir: 'cypress/cucumber-json',
+      output: 'cypress/cucumber-reports/result.html',
+      reportSuiteAsScenarios: true,
+      scenarioTimestamp: true,
+      launchReport: true,
+      ignoreBadJsonFile: true,
+      scenarioTimestamp: true,
+      metadata: {
+        "Browser": results.browserName,
+        "Browser Version": results.browserVersion,
+        "Total Tests": results.totalTests,
+        "Passed Tests": results.totalPassed,
+        "Failed Tests": results.totalFailed,
+        "Pending Tests": results.totalPending,
+        "Skipped Tests": results.totalSkipped
+      }
+    };
+    reporter.generate(options);
+  });
 }

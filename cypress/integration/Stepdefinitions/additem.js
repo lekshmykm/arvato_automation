@@ -2,14 +2,11 @@
 import { Given, When, Then } from "cypress-cucumber-preprocessor/steps";
 import HomePage from "../PageObjects/HomePage";
 import SearchResultsPage from "../PageObjects/SearchResultsPage";
-import SearchItemsPage from "../PageObjects/SearchItemsPage";
-import SortItemsAscPage from "../PageObjects/SortItemsAscPage";
 import ItemDetailsPage from "../PageObjects/ItemDetailsPage";
 import RegisterPage from "../PageObjects/RegisterPage";
 import CartPage from "../PageObjects/CartPage";
 
-const sortpage = new SortItemsAscPage();
-const itemspage = new SearchItemsPage();
+
 const homepage = new HomePage();
 const searchResultsPage = new SearchResultsPage()
 const itemDetailsPage = new ItemDetailsPage()
@@ -43,7 +40,9 @@ When(/^I check if its displayed in the cart$/, () => {
 });
 
 Then(/^I verify the sum amount$/, () => {
-	cartPage.getpriceOfItem1()
+	cartPage.getPriceandCompareSum().then(result => {
+		expect(result).to.eq(true)
+	})
 });
 
 Then(/^I click Checkout button$/, () => {
@@ -53,4 +52,3 @@ Then(/^I click Checkout button$/, () => {
 Then(/^I verify if user registration page is displayed$/, () => {
 	registerPage.loginTextVerify()
 });
-
