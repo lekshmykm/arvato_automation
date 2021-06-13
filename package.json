@@ -1,0 +1,35 @@
+{
+  "name": "arvato_automation",
+  "version": "1.0.0",
+  "description": "Automation Framework for end2end UI Testing",
+  "main": "index.js",
+  "scripts": {
+    "clean:reports": "rm -rf cypress/cucumber-json && rm -rf cypress/cucumber-reports",
+    "execute:tests": "cypress run --browser chrome",
+    "lint": "eslint cypress/"
+  },
+  "author": "Lekshmy K M",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LekshmyKannanMaya/arvato_automation"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "cucumber-html-reporter": "^5.4.0",
+    "cypress": "^7.5.0",
+    "cypress-cucumber-preprocessor": "^4.1.2",
+    "eslint-plugin-cypress": "^2.11.3",
+    "mocha": "^9.0.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/integration/Stepdefinitions",
+    "nonGlobalStepDefinitions": true,
+    "commonPath": "cypress/integration/Stepdefinitions",
+    "cucumberJson": {
+      "generate": true,
+      "outputFolder": "cypress/cucumber-json",
+      "filePrefix": "",
+      "fileSuffix": ".cucumber"
+    }
+  }
+}
