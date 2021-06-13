@@ -13,6 +13,7 @@ const registerPage = new RegisterPage()
 const cartPage = new CartPage()
 
 Given(/^I navigate to amazon page$/, () => {
+	// TODO Read the url from env file
 	cy.visit("https://www.amazon.de")
 	homepage.cookies().click()
 })

@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "clean:reports": "rm -rf cypress/cucumber-json && rm -rf cypress/cucumber-reports",
-    "cy:run": "cypress run --browser chrome",
-    "lint": "npx eslint cypress/"
+    "execute:tests": "cypress run --browser chrome",
+    "lint": "eslint cypress/"
   },
   "author": "Lekshmy K M",
   "repository": {
