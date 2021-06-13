@@ -1,6 +1,6 @@
 Feature: addItem
 
-Scenario Outline: Add Item from amazon.de and verify
+Scenario Outline: Add lowest priced Items from amazon.de and verify if the sum in cart is correct
 
     Given I navigate to amazon page 
     When I search for "<Item>"
