@@ -26,7 +26,7 @@ Then(/^I filter to ascending order$/, () => {
 	searchResultsPage.sortByPriceAscending()
 })
 
-When(/^I add the lowest priced snicker to the cart$/, () => {
+When(/^I add the lowest priced "([^"]*)" to the cart$/, () => {
 	searchResultsPage.openCheapestItem()
 	itemDetailsPage.addToCart()
 })

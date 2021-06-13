@@ -19,6 +19,7 @@ npm run execute:tests
 The tests will be run in chrome browser and the results will be opened after the execution
 
 ### TODO
+- [ ] Implement screenshot in cucumber report
 - [ ] Parameterize the browser
 - [ ] Run the tests in docker
 - [ ] Add CI pipeline and MR process for merging to master
